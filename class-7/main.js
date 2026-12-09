@@ -9,7 +9,7 @@ const formulario = document.querySelector("#form-cadastro");
 const btnTema = document.querySelector("#btn-tema");
 const btnLimpar = document.querySelector("#btn-limpar");
 
-// ===== 2. ÁREAS E CURSOS =====
+// ===== 2. DADOS =====
 const NOMES_AREA = {
     programacao: "Programação",
     infraestrutura: "Infraestrutura",
@@ -30,7 +30,6 @@ const CURSOS_INICIAIS = [
     }
 ];
 
-// ===== 3. FUNÇÕES DO CABEÇÁRIO =====
 function mostrarMensagem(texto, tipo = "info") {
     mensagem.textContent = texto;
     mensagem.classList.remove("mensagem--sucesso");
@@ -42,13 +41,6 @@ function mostrarMensagem(texto, tipo = "info") {
         mensagem.classList.add("mensagem--erro");
     }
 }
-
-btnTema.addEventListener("click", () => {
-    document.body.classList.toggle("tema-alternativo");
-    const ativo = document.body.classList.contains("tema-alternativo");
-    localStorage.setItem("tema", ativo ? "alternativo" : "padrao");
-    mostrarMensagem(ativo ? "Destaque ativado." : "Destaque desativado.");
-});
 
 function aplicarFiltros() {
     const termo = campoBusca.value.trim().toLowerCase();
@@ -68,6 +60,7 @@ function aplicarFiltros() {
     mostrarMensagem(`${visiveis} ${texto}.`);
 }
 
+// ===== 3. ARMAZENAMENTO =====
 campoBusca.addEventListener("input", () => {
     sessionStorage.setItem("termoBusca", campoBusca.value);
     aplicarFiltros();
@@ -78,7 +71,6 @@ filtroArea.addEventListener("change", () => {
     aplicarFiltros();
 });
 
-// ===== 4. FUNÇÕES DA ABA DE CURSOS =====
 lista.addEventListener("click", (event) => {
     const botao = event.target.closest("button");
 
@@ -124,7 +116,7 @@ function gravarCookie(nome, valor, dias) {
     const segundos = dias * 24 * 60 * 60;
     document.cookie = `${nome}=${valor}; max-age=${segundos}; path=/`;
 }
-
+// ===== 4. COMPONENTES E INTERFACE =====
 function criarCardCurso(curso) {
     const card = document.createElement("article");
     card.classList.add("card-curso");
@@ -138,13 +130,7 @@ function criarCardCurso(curso) {
     const detalhes = document.createElement("p");
     detalhes.classList.add("detalhes", "oculto");
     detalhes.textContent = `Área: ${NOMES_AREA[curso.area]} · código ${curso.id}`;
-    card.append(
-        tituloCard,
-        descricao,
-        criarBotao("Ver detalhes", "detalhes", "botao--principal"),
-        detalhes,
-        criarBotao("Remover", "remover", "botao--perigo")
-    );
+    card.append(tituloCard, descricao, criarBotao("Ver detalhes", "detalhes", "botao--principal"), detalhes, criarBotao("Remover", "remover", "botao--perigo"));
     return card;
 }
 
@@ -166,7 +152,7 @@ function renderizarCursos(cursos) {
     });
     aplicarFiltros();
 }
-
+// ===== 5. ESTADO INICIAL =====
 formulario.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -229,4 +215,11 @@ btnLimpar.addEventListener("click", () => {
     sessionStorage.removeItem("filtroAtual");
     aplicarFiltros();
     campoBusca.focus();
+});
+// ===== 6. OUVINTES E EVENTOS =====
+btnTema.addEventListener("click", () => {
+    document.body.classList.toggle("tema-alternativo");
+    const ativo = document.body.classList.contains("tema-alternativo");
+    localStorage.setItem("tema", ativo ? "alternativo" : "padrao");
+    mostrarMensagem(ativo ? "Destaque ativado." : "Destaque desativado.");
 });
