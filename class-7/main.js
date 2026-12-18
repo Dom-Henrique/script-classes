@@ -129,7 +129,7 @@ function criarCardCurso(curso) {
     descricao.textContent = curso.descricao;
     const detalhes = document.createElement("p");
     detalhes.classList.add("detalhes", "oculto");
-    detalhes.textContent = `Área: ${NOMES_AREA[curso.area]} · código ${curso.id}`;
+    detalhes.textContent = `Área: ${NOMES_AREA[curso.area] ?? "Área não informada"} · código ${curso.id}`;
     card.append(tituloCard, descricao, criarBotao("Ver detalhes", "detalhes", "botao--principal"), detalhes, criarBotao("Remover", "remover", "botao--perigo"));
     return card;
 }
@@ -162,6 +162,11 @@ formulario.addEventListener("submit", (event) => {
 
     if (nome === "") {
         mostrarMensagem("Informe o nome do curso.", "erro");
+        return;
+    }
+
+    if (!NOMES_AREA[area]) {
+        mostrarMensagem("Selecione uma área válida.", "erro");
         return;
     }
 
