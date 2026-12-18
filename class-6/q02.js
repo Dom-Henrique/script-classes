@@ -7,12 +7,11 @@ alterado.
 */
 
 funcionarios = [
-    {nome:"Lia",setor:"TI"},
-    {nome:"Rui",setor:"RH"},
-    {nome:"Ana",setor:"TI"},
-    {nome:"Caio",
-    setor:"Vendas"}
-    ]
-const nomesTI = funcionarios.filter(x => x.setor == "TI").map(x => x.nome)
+    { nome: "Lia", setor: "TI" },
+    { nome: "Rui", setor: "RH" },
+    { nome: "Ana", setor: "TI" },
+    { nome: "Caio", setor: "Vendas" }
+]
+const nomesTI = funcionarios.filter(x => x.setor === "TI").map(x => x.nome)
 console.log(nomesTI);
-console.log(nomesTI.length)
+console.log(funcionarios.length)

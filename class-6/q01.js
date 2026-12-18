@@ -11,7 +11,7 @@ const obj = {
     "professor": "John"
 }
 obj.cargaHoraria = 80
-obj.periodo = 2;
+obj.periodo = 2; // vai criar uma nova chave, ent nao precisei adicionar no object em si
 delete obj.professor;
 console.log(obj)
-console.log(obj.nome)
+console.log(obj[nome])

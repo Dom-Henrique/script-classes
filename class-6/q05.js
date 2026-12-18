@@ -8,7 +8,9 @@ final e o tipo do JSON final.
 
 recebido = '{"produto":"Monitor", "preco":900, "estoque":4}'
 const obj = JSON.parse(recebido);
-obj.preco = 900*0.90;
+obj.preco = obj.preco * 0.90;
 obj.estoque -= 1
-recebido = JSON.stringify(obj)
-console.log(obj)
+const novoObj = JSON.stringify(obj)
+console.log(`${typeof obj}`);
+console.log(`${novoObj}`)
+console.log(`${typeof novoObj}`)

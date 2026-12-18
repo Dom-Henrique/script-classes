@@ -5,10 +5,9 @@ esse número multiplicado pelo fator (closure). Crie dobrar =
 criarMultiplicador(2) e triplicar = criarMultiplicador(3) e teste-as.
 */
 
-function criarMultiplicador(fator){
-    return function (numero){
-      return numero*fator;
-    }
+function criarMultiplicador(fator) {
+  return (numero) => { return numero * fator }
+  // tenho q praticar mais as arrows
 }
 const dobrar = criarMultiplicador(2);
 const triplicar = criarMultiplicador(3);
