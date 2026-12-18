@@ -1,4 +1,5 @@
 # 💻 Script Language for Web Classes – Federal Institute of Paraíba ☄️
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
 Taught by Professor John Lennon, Script Language for Web is a course focused on JavaScript and its applications in web development.
 
@@ -13,10 +14,11 @@ Here's a quick overview of the repository structure:
 Folder	Contents
 ```bash
 📁 class-2	Free-theme landing page, click counter, and numbers mean calculator
-📁 class-3	Input/output exercises
-📁 class-4	Conditionals and loops exercises
-📁 class-6	Functions, strings, arrays, objects and JSON
-📁 class-7	DOM
+📁 class-3	1st List of Questions
+📁 class-4	2nd List of Questions
+📁 class-5  2nd project
+📁 class-6	3th List of Questions
+📁 class-7	DOM + Project
 ```
 More classes and exercises will be added as the course progresses!
 
