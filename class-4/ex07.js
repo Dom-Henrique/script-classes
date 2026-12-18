@@ -1,5 +1,6 @@
-let turno = Number(prompt("Turnos:\n1 - Manhã\n2 - Tarde\n3 - Noite"));
-switch(turno){
+let turno = Number(prompt("Turnos:\n1 - Manhã\n2 - Tarde\n3 - Noite\nEscolha um deles."))
+
+switch (turno) {
     case 1:
         alert("Turno: Manhã");
         break;

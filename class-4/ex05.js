@@ -1,3 +1,3 @@
-let valorCompra = Number(prompt("Valor da compra: "));
-const frete = 15;
-valorCompra > 150 ? console.log(`Frete grátis para a compra de ${valorCompra}`) : console.log(`Frete de ${frete} para a compra de ${valorCompra}`);
+const compra = Number(prompt("Valor da compra:"));
+const frete = compra >= 150 ? "Frete grátis." : "Você deverá pagar R$ 20,00 de frete.";
+alert(`Compra de R$ ${compra}\n${frete}`);
